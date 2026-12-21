@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3",
-      "source": {
-        "revision": "7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
-        "path": "README.md",
-        "sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
-        "authors": [
-          "Francesco Carli",
-          "Dario Melegari",
-          "Paolo Solinas"
-        ],
-        "locator": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
-        "prior_credit": "Carli, Melegari and Solinas establish this result in the fixed paper. The finite Lean development independently verifies it from the stated Bloch model. The original paper credits Nath, Saha, Home and Sinha for the two-time optimization and strategy."
-      },
       "reading": {
         "en": {
           "statement": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds.",
@@ -37,7 +23,45 @@
           "title": "由 NSIT 违背得到的三时刻猜测概率和最小熵尖锐界",
           "value": "将原文给出的数学结论及其有限维模型写成精确可核验的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The positive-violation interval includes the endpoint one quarter. It excludes zero as the source does, because the first outcome need not be uniform when the omitted-measurement discrepancy vanishes.",
+        "correspondence": {
+          "conclusion": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds.",
+          "correspondence": "The appendix absorbs a rotation into the final effect. Its unit direction is the transposed second Bloch rotation applied to the z axis, and every unit direction has such a rotation. The positive and negative final effects have the stated bias and visibility. An unnormalized branch with trace and Bloch vector updates under the first two projectors by the corresponding signed z component. This exactly yields the scalar probabilities in Lemma A.1. The three vanishing NSIT conditions compare their actual marginalized distributions. The omitted middle measurement defines the fourth discrepancy as the largest absolute change over its four outcomes. All this is the original model, including mixed and pure initial states. Theorem IV.1 asserts the probability and entropy bounds for the complete family of states and measurements and their sharpness. The target uses the maximum of the eight actual string probabilities, with the negative natural logarithm divided by the logarithm of two. It also quantifies the attaining physical experiment at every positive admissible violation.",
+          "definitions": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+          "hypotheses": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+          "reviewer": "site-review-GIWC1G2qo1xGd9uZFlb-DWoUUX8H5dotdO_bDtd6k1M",
+          "scope": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
+          "source_statement": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds."
+        },
+        "dependencies": "Mathlib finite real matrices, finite sums, absolute values, square roots and logarithms. All six outcome-protocol formulas and the stated scalar optimization are independently proved in Lean.",
+        "domains": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+        "evidence": {
+          "audit_sha256": "982bb27a510786610efa571cdfe501afb4b193cc0659ca88c67df60274a648cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98471c6ed54bea746d47bb878df2eaccb0e46c65e2cdfe1d5faa04381f0486c2"
+        },
+        "nonvacuity": "For every positive admissible violation a pair of identical rotations about the y axis and a maximally mixed initial state give the explicit attaining experiment.",
+        "preparer": "site-publication-7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+        "reviewer": "site-review-GIWC1G2qo1xGd9uZFlb-DWoUUX8H5dotdO_bDtd6k1M",
+        "source_sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
+        "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3"
+      },
+      "source": {
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
+        "path": "README.md",
+        "prior_credit": "Carli, Melegari and Solinas establish this result in the fixed paper. The finite Lean development independently verifies it from the stated Bloch model. The original paper credits Nath, Saha, Home and Sinha for the two-time optimization and strategy.",
+        "revision": "7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+        "sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62"
+      },
+      "state": "ready",
+      "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3"
     }
   }
 }

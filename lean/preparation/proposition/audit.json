@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint one quarter is included while zero is excluded from this physical implication.",
+      "clause": "threeTimeSharpMinEntropy",
+      "conclusion": "Bounding the maximum is equivalent to bounding each string. A single model witnesses equality for both bounds.",
+      "definitions": "The finite supremum ranges over all eight Boolean triples and entropy uses logarithm base two.",
+      "dependencies": "Lemma A.2 bounds the violation and the scalar maximum is positive, permitting logarithm conversion.",
+      "hypotheses": "The three equality conditions and a positive violation reproduce the domain of Theorem IV.1.",
+      "nonvacuity": "Varying the angle between zero and a quarter turn realizes the required positive interval.",
+      "quantifiers": "All feasible experiments are bounded and each positive feasible violation must be attained.",
+      "scope_and_credit": "Page seven states the theorem and pages eleven and twelve prove it including attainability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98471c6ed54bea746d47bb878df2eaccb0e46c65e2cdfe1d5faa04381f0486c2",
+  "repository": "lean4human/L4H-20261221-214146-F811-ThreeTimeSharpMinEntropy",
+  "reviewer_operation": "site-review-GIWC1G2qo1xGd9uZFlb-DWoUUX8H5dotdO_bDtd6k1M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The finite supremum ranges over all eight Boolean triples and entropy uses logarithm base two. The three equality conditions and a positive violation reproduce the domain of Theorem IV.1. Bounding the maximum is equivalent to bounding each string. A single model witnesses equality for both bounds. Lemma A.2 bounds the violation and the scalar maximum is positive, permitting logarithm conversion.",
+  "source_digest": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
+  "target_id": "proposition"
+}

@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Hence",
+      "id": "threeTimeSharpMinEntropy",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n(∀ E : tt_Experiment, tt_Valid E → tt_A E → tt_B E → tt_D E → 0 < tt_violation E →\n    tt_guess E ≤ tt_optimalGuess (tt_violation E) ∧ tt_statedEntropy (tt_violation E) ≤ tt_minimumEntropy E) ∧\n  (∀ v : ℝ, 0 < v → v ≤ 1/4 → ∃ E : tt_Experiment, tt_Valid E ∧ tt_A E ∧ tt_B E ∧ tt_D E ∧ tt_violation E = v ∧\n    tt_guess E = tt_optimalGuess v ∧ tt_minimumEntropy E = tt_statedEntropy v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+  "reading": {
+    "en": {
+      "contribution": "Express and independently prove the source claim as a closed Lean proposition.",
+      "credit": "Carli, Melegari and Solinas establish this result in the fixed paper. The finite Lean development independently verifies it from the stated Bloch model. The original paper credits Nath, Saha, Home and Sinha for the two-time optimization and strategy.",
+      "motivation": "Theorem IV.1 asserts the probability and entropy bounds for the complete family of states and measurements and their sharpness. The target uses the maximum of the eight actual string probabilities, with the negative natural logarithm divided by the logarithm of two. It also quantifies the attaining physical experiment at every positive admissible violation.",
+      "statement": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds.",
+      "title": "Sharp three-time guessing probability and min-entropy from NSIT violation"
+    },
+    "zh": {
+      "contribution": "将原文结论写成独立核验的封闭 Lean 命题。",
+      "credit": "保留原论文及其所引用的二时刻研究出处。",
+      "motivation": "核验三时刻顺序测量的概率与最小熵数学结论。",
+      "statement": "在原文量子比特假设、A、B、D 条件及 $v>0$ 下，每个字符串概率至多为 $P^*(v)=(1+\\sqrt{1-4v})^2/8$，最小熵至少为 $3-2\\log_2(1+\\sqrt{1-4v})$。对每个 $v\\in(0,1/4]$ 均存在合法模型使两界同时取等。",
+      "title": "由 NSIT 违背得到的三时刻猜测概率和最小熵尖锐界"
+    }
+  },
+  "repository": "lean4human/L4H-20261221-214146-F811-ThreeTimeSharpMinEntropy",
+  "review_scope": {
+    "boundary_cases": "The positive-violation interval includes the endpoint one quarter. It excludes zero as the source does, because the first outcome need not be uniform when the omitted-measurement discrepancy vanishes.",
+    "correspondence": {
+      "conclusion": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds.",
+      "correspondence": "The appendix absorbs a rotation into the final effect. Its unit direction is the transposed second Bloch rotation applied to the z axis, and every unit direction has such a rotation. The positive and negative final effects have the stated bias and visibility. An unnormalized branch with trace and Bloch vector updates under the first two projectors by the corresponding signed z component. This exactly yields the scalar probabilities in Lemma A.1. The three vanishing NSIT conditions compare their actual marginalized distributions. The omitted middle measurement defines the fourth discrepancy as the largest absolute change over its four outcomes. All this is the original model, including mixed and pure initial states. Theorem IV.1 asserts the probability and entropy bounds for the complete family of states and measurements and their sharpness. The target uses the maximum of the eight actual string probabilities, with the negative natural logarithm divided by the logarithm of two. It also quantifies the attaining physical experiment at every positive admissible violation.",
+      "definitions": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+      "hypotheses": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+      "reviewer": "site-review-GIWC1G2qo1xGd9uZFlb-DWoUUX8H5dotdO_bDtd6k1M",
+      "scope": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
+      "source_statement": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds."
+    },
+    "dependencies": "Mathlib finite real matrices, finite sums, absolute values, square roots and logarithms. All six outcome-protocol formulas and the stated scalar optimization are independently proved in Lean.",
+    "domains": "A qubit initially has a real three-dimensional Bloch vector of norm at most one. Its first rotation is a real orthogonal three-by-three matrix of determinant one. The last measurement after the second rotation is described by a unit readout vector, a real bias and a nonnegative visibility with sum of absolute bias and visibility at most one. The first two measurements are ideal projective measurements in the z direction. All outcomes are binary, with Bool true representing the positive sign. The state is uncorrelated with other systems and induction is implemented by the sequential Born-rule probabilities.",
+    "nonvacuity": "For every positive admissible violation a pair of identical rotations about the y axis and a maximally mixed initial state give the explicit attaining experiment.",
+    "preparer": "site-publication-7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+    "reviewer": "site-review-GIWC1G2qo1xGd9uZFlb-DWoUUX8H5dotdO_bDtd6k1M",
+    "source_sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
+    "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Carli",
+      "Dario Melegari",
+      "Paolo Solinas"
+    ],
+    "locator": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
+    "path": "README.md",
+    "prior_credit": "Carli, Melegari and Solinas establish this result in the fixed paper. The finite Lean development independently verifies it from the stated Bloch model. The original paper credits Nath, Saha, Home and Sinha for the two-time optimization and strategy.",
+    "revision": "7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+    "sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62"
+  },
+  "source_digest": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
+  "sources": {
+    "README.md": {
+      "sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\nnoncomputable def tt_optimalGuess (v : ℝ) : ℝ := (1 + Real.sqrt (1 - 4*v))^2 / 8\n\nabbrev tt_V3 := Fin 3 → ℝ\nabbrev tt_R3 := Matrix (Fin 3) (Fin 3) ℝ\n\nnoncomputable def tt_normSq (v : tt_V3) : ℝ := v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2\n\nnoncomputable def tt_dot3 (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1 + v 2*w 2\n\nnoncomputable def tt_transverseDot (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1\n\nstructure tt_Experiment where\n  n : tt_V3\n  R : tt_R3\n  w : tt_V3\n  a : ℝ\n  b : ℝ\n\nnoncomputable def tt_Valid (E : tt_Experiment) : Prop :=\n  tt_normSq E.n ≤ 1 ∧ E.R.transpose * E.R = 1 ∧ E.R.det = 1 ∧\n  tt_normSq E.w = 1 ∧ 0 ≤ E.b ∧ |E.a| + E.b ≤ 1\n\nnoncomputable def tt_u (E : tt_Experiment) : tt_V3 := fun i => E.R i 2\n\nnoncomputable def tt_t (E : tt_Experiment) : tt_V3 := fun i => E.R i 0 * E.n 0 + E.R i 1 * E.n 1\n\nnoncomputable def tt_r (E : tt_Experiment) : tt_V3 := fun i => tt_t E i + E.n 2 * tt_u E i\n\nnoncomputable def tt_sign (s : Bool) : ℝ := if s then 1 else -1\n\nnoncomputable def tt_p1 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.n 2)/2\n\nnoncomputable def tt_p2 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * tt_r E 2)/2\n\nnoncomputable def tt_p3 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.a + tt_sign s * E.b * tt_dot3 E.w (tt_r E))/2\n\nnoncomputable def tt_transition12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := (1 + tt_sign s₁*tt_sign s₂*tt_u E 2)/2\n\nnoncomputable def tt_transition23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := (1 + tt_sign s₃*E.a + tt_sign s₂*tt_sign s₃*E.b*E.w 2)/2\n\nnoncomputable def tt_p12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := tt_p1 E s₁ * tt_transition12 E s₁ s₂\n\nnoncomputable def tt_p23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := tt_p2 E s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p123 (E : tt_Experiment) (s₁ s₂ s₃ : Bool) : ℝ := tt_p12 E s₁ s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p13 (E : tt_Experiment) (s₁ s₃ : Bool) : ℝ :=\n  tt_p1 E s₁ * (1 + tt_sign s₃ * E.a + tt_sign s₁ * tt_sign s₃ * E.b * tt_dot3 E.w (tt_u E))/2\n\nnoncomputable def tt_A (E : tt_Experiment) : Prop := ∀ s₃ : Bool, (∑ s₂ : Bool, tt_p23 E s₂ s₃) = tt_p3 E s₃\n\nnoncomputable def tt_B (E : tt_Experiment) : Prop := ∀ s₂ s₃ : Bool, (∑ s₁ : Bool, tt_p123 E s₁ s₂ s₃) = tt_p23 E s₂ s₃\n\nnoncomputable def tt_D (E : tt_Experiment) : Prop := ∀ s₃ : Bool, (∑ s₁ : Bool, tt_p13 E s₁ s₃) = tt_p3 E s₃\n\nnoncomputable def tt_delta (E : tt_Experiment) (s₁ s₃ : Bool) : ℝ := (∑ s₂ : Bool, tt_p123 E s₁ s₂ s₃) - tt_p13 E s₁ s₃\n\nnoncomputable def tt_violation (E : tt_Experiment) : ℝ :=\n  max (max |tt_delta E false false| |tt_delta E false true|) (max |tt_delta E true false| |tt_delta E true true|)\n\nabbrev tt_String3 := Bool × Bool × Bool\n\nnoncomputable def tt_probability (E : tt_Experiment) (s : tt_String3) : ℝ := tt_p123 E s.1 s.2.1 s.2.2\n\nnoncomputable def tt_guess (E : tt_Experiment) : ℝ :=\n  Finset.univ.sup' (by simp : (Finset.univ : Finset tt_String3).Nonempty) (tt_probability E)\n\nnoncomputable def tt_minimumEntropy (E : tt_Experiment) : ℝ := -Real.log (tt_guess E)/Real.log 2\n\nnoncomputable def tt_entropyBound (v : ℝ) : ℝ := -Real.log (tt_optimalGuess v)/Real.log 2\n\nnoncomputable def tt_statedEntropy (v : ℝ) : ℝ := 3 - 2*Real.log (1+Real.sqrt (1-4*v))/Real.log 2\n\ndef wishpool_target_prop : Prop :=\n(∀ E : tt_Experiment, tt_Valid E → tt_A E → tt_B E → tt_D E → 0 < tt_violation E →\n    tt_guess E ≤ tt_optimalGuess (tt_violation E) ∧ tt_statedEntropy (tt_violation E) ≤ tt_minimumEntropy E) ∧\n  (∀ v : ℝ, 0 < v → v ≤ 1/4 → ∃ E : tt_Experiment, tt_Valid E ∧ tt_A E ∧ tt_B E ∧ tt_D E ∧ tt_violation E = v ∧\n    tt_guess E = tt_optimalGuess v ∧ tt_minimumEntropy E = tt_statedEntropy v)\n",
+    "state": "preparing",
+    "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3"
+  },
+  "target_id": "proposition"
+}
