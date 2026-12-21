@@ -9,5 +9,35 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261221-214146-F811-ThreeTimeSharpMinEntropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "efd57bd588752572ada90915152096fe57a063978b06ac22057eea2ea65522a3",
+      "source": {
+        "revision": "7b52d521e5e1f9e290bab11980d1bdc29d6fac43",
+        "path": "README.md",
+        "sha256": "be895bd63f8efc57738c0d9f2bd3df383e5f4206c26c25f9188e865aad7acd62",
+        "authors": [
+          "Francesco Carli",
+          "Dario Melegari",
+          "Paolo Solinas"
+        ],
+        "locator": "Page 12, Appendix A subsection 4, proof of Theorem IV.1 stated on page 7",
+        "prior_credit": "Carli, Melegari and Solinas establish this result in the fixed paper. The finite Lean development independently verifies it from the stated Bloch model. The original paper credits Nath, Saha, Home and Sinha for the two-time optimization and strategy."
+      },
+      "reading": {
+        "en": {
+          "statement": "Under the stated qubit assumptions, A, B and D, and positive $v$, every string probability is at most $P^*(v)=(1+\\sqrt{1-4v})^2/8$, and the min-entropy is at least $3-2\\log_2(1+\\sqrt{1-4v})$. For every $v\\in(0,1/4]$, a valid model attains both bounds.",
+          "title": "Sharp three-time guessing probability and min-entropy from NSIT violation",
+          "value": "Theorem IV.1 asserts the probability and entropy bounds for the complete family of states and measurements and their sharpness. The target uses the maximum of the eight actual string probabilities, with the negative natural logarithm divided by the logarithm of two. It also quantifies the attaining physical experiment at every positive admissible violation."
+        },
+        "zh": {
+          "statement": "在原文量子比特假设、A、B、D 条件及 $v>0$ 下，每个字符串概率至多为 $P^*(v)=(1+\\sqrt{1-4v})^2/8$，最小熵至少为 $3-2\\log_2(1+\\sqrt{1-4v})$。对每个 $v\\in(0,1/4]$ 均存在合法模型使两界同时取等。",
+          "title": "由 NSIT 违背得到的三时刻猜测概率和最小熵尖锐界",
+          "value": "将原文给出的数学结论及其有限维模型写成精确可核验的命题。"
+        }
+      }
+    }
+  }
 }
